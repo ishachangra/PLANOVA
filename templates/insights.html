@@ -1,0 +1,424 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PLANOVA | Productivity Insights</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .insights-intro {
+            color: #756b85;
+            margin-top: 5px;
+        }
+
+        .stats {
+            margin: 30px 0;
+            gap: 20px;
+        }
+
+        .stat-card {
+            padding: 24px;
+            min-height: 125px;
+        }
+
+        .stat-card h2 {
+            font-size: 30px;
+            margin-top: 12px;
+        }
+
+        .insights-panel {
+            background: white;
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+            color: #493b5c;
+        }
+
+        .insights-panel h2 {
+            margin-bottom: 8px;
+            font-size: 21px;
+            color: #493b5c;
+        }
+
+        .panel-subtitle {
+            color: #756b85;
+            margin-bottom: 24px;
+            font-size: 14px;
+        }
+
+        .progress-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+
+        .progress-percent {
+            color: #7655c7;
+            font-size: 28px;
+        }
+
+        .progress-track {
+            height: 13px;
+            background: #eee9f8;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #a58ae8, #7655c7);
+            border-radius: 20px;
+        }
+
+        .progress-message {
+            margin-top: 18px;
+            padding: 14px;
+            background: #f7f3ff;
+            border-radius: 10px;
+            color: #6843a8;
+            font-size: 14px;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .category-stat-card {
+            padding: 20px;
+            background: #fbfaff;
+            border: 1px solid #eee8f8;
+            border-radius: 13px;
+            color: #493b5c;
+        }
+
+        .category-stat-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .category-stat-heading h3 {
+            font-size: 16px;
+            color: #493b5c;
+        }
+
+        .category-stat-heading span {
+            color: #6843a8;
+            font-weight: bold;
+        }
+
+        .category-details {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+            color: #756b85;
+            font-size: 12px;
+        }
+
+        /* TASK COMPLETION CHART */
+
+        .chart-item {
+            margin-bottom: 22px;
+        }
+
+        .chart-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .chart-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: #493b5c;
+        }
+
+        .chart-label strong {
+            color: #6843a8;
+        }
+
+        .pending-fill {
+            height: 100%;
+            background: #f0b7cf;
+            border-radius: 20px;
+        }
+
+        /* DARK MODE VISIBILITY FIX */
+
+        body.dark-mode .insights-intro {
+            color: #e3d6f0 !important;
+        }
+
+        body.dark-mode .insights-panel {
+            background: #292431 !important;
+            color: #ffffff !important;
+            border: 1px solid #51465e;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.2);
+        }
+
+        body.dark-mode .insights-panel h2 {
+            color: #ffffff !important;
+        }
+
+        body.dark-mode .panel-subtitle {
+            color: #d5c8e4 !important;
+        }
+
+        body.dark-mode .progress-percent {
+            color: #e5c9ff !important;
+        }
+
+        body.dark-mode .progress-track {
+            background: #494052 !important;
+        }
+
+        body.dark-mode .progress-message {
+            background: #40344e !important;
+            color: #f0ddff !important;
+        }
+
+        body.dark-mode .category-stat-card {
+            background: #352e3f !important;
+            border: 1px solid #5b4c6b !important;
+            color: #ffffff !important;
+        }
+
+        body.dark-mode .category-stat-heading h3 {
+            color: #ffffff !important;
+        }
+
+        body.dark-mode .category-stat-heading span {
+            color: #e5c9ff !important;
+        }
+
+        body.dark-mode .category-details {
+            color: #d5c8e4 !important;
+        }
+
+        body.dark-mode .chart-label {
+            color: #ffffff !important;
+        }
+
+        body.dark-mode .chart-label span {
+            color: #ffffff !important;
+        }
+
+        body.dark-mode .chart-label strong {
+            color: #e5c9ff !important;
+        }
+
+        body.dark-mode .pending-fill {
+            background: #d58aaa !important;
+        }
+
+        body.dark-mode .progress-fill {
+            background: linear-gradient(90deg, #c5a4f5, #9469d9) !important;
+        }
+
+        @media (max-width: 750px) {
+            .category-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .insights-panel {
+                padding: 20px;
+            }
+
+            .progress-heading {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body data-theme="{{ selected_theme }}"
+      class="{% if dark_mode %}dark-mode{% endif %}">
+
+<div class="sidebar">
+    <h2>✦ PLANOVA</h2>
+    <p class="menu-title">MENU</p>
+
+    <a href="{{ url_for('home') }}">▦ Dashboard</a>
+    <a href="{{ url_for('my_tasks') }}">☑ My Tasks</a>
+    <a href="{{ url_for('completed_tasks') }}">✓ Completed</a>
+    <a href="{{ url_for('upcoming_tasks') }}">📅 Upcoming</a>
+    <a href="{{ url_for('calendar_view') }}">🗓️ Calendar</a>
+    <a href="{{ url_for('weekly_planner') }}">📆 Weekly Planner</a>
+    <a href="{{ url_for('productivity_insights') }}" class="active">
+        📊 Productivity Insights
+    </a>
+
+    <div class="sidebar-bottom">
+        Plan smarter.<br>Achieve more.
+    </div>
+</div>
+
+<main class="main">
+
+    <header>
+        <div>
+            <p class="small">YOUR PERSONAL WORKSPACE</p>
+            <h1>Productivity Insights ✨</h1>
+            <p class="insights-intro">
+                Track your progress and celebrate every achievement.
+            </p>
+        </div>
+
+        <div class="profile">{{ profile_initial }} ♡</div>
+    </header>
+
+    <!-- STATISTICS -->
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <p>Total Tasks</p>
+            <h2>{{ total }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Completed Tasks</p>
+            <h2>{{ completed }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Pending Tasks</p>
+            <h2>{{ pending }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Completion Rate</p>
+            <h2>{{ progress_percentage }}%</h2>
+        </div>
+
+    </section>
+
+    <!-- OVERALL PROGRESS -->
+
+    <section class="insights-panel">
+
+        <div class="progress-heading">
+            <div>
+                <h2>Your Productivity 🌸</h2>
+                <p class="panel-subtitle">
+                    Every completed task brings you closer to your goals.
+                </p>
+            </div>
+
+            <h2 class="progress-percent">
+                {{ progress_percentage }}%
+            </h2>
+        </div>
+
+        <div class="progress-track">
+            <div class="progress-fill"
+                 style="width: {{ progress_percentage }}%;">
+            </div>
+        </div>
+
+        <p class="progress-message">{{ message }}</p>
+
+    </section>
+
+    <!-- TASK COMPLETION CHART -->
+
+    <section class="insights-panel">
+
+        <h2>Task Completion Overview 📈</h2>
+
+        <p class="panel-subtitle">
+            A visual breakdown of your completed and pending tasks.
+        </p>
+
+        <div class="completion-chart">
+
+            <div class="chart-item">
+                <div class="chart-label">
+                    <span>Completed Tasks</span>
+                    <strong>{{ completed }}</strong>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill"
+                         style="width: {{ progress_percentage }}%;">
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-item">
+                <div class="chart-label">
+                    <span>Pending Tasks</span>
+                    <strong>{{ pending }}</strong>
+                </div>
+
+                <div class="progress-track">
+                    <div class="pending-fill"
+                         style="width: {{ (pending / total * 100) if total > 0 else 0 }}%;">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CATEGORY PERFORMANCE -->
+
+    <section class="insights-panel">
+
+        <h2>Category-wise Performance 📊</h2>
+
+        <p class="panel-subtitle">
+            See how you are doing in each area.
+        </p>
+
+        <div class="category-grid">
+
+            {% for item in category_stats %}
+
+            <div class="category-stat-card">
+
+                <div class="category-stat-heading">
+                    <h3>{{ item.name }}</h3>
+                    <span>{{ item.percentage }}%</span>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill"
+                         style="width: {{ item.percentage }}%;">
+                    </div>
+                </div>
+
+                <div class="category-details">
+                    <span>
+                        {{ item.completed }} completed / {{ item.total }} total
+                    </span>
+
+                    <span>{{ item.pending }} pending</span>
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>

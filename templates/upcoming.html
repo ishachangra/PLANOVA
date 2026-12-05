@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PLANOVA | Upcoming Deadlines</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body data-theme="{{ selected_theme }}"
+      class="{% if dark_mode %}dark-mode{% endif %}">
+
+<div class="sidebar">
+    <h2>✦ PLANOVA</h2>
+    <p class="menu-title">MENU</p>
+
+    <a href="{{ url_for('home') }}">▦ Dashboard</a>
+    <a href="{{ url_for('my_tasks') }}">☑ My Tasks</a>
+    <a href="{{ url_for('completed_tasks') }}">✓ Completed</a>
+    <a href="{{ url_for('upcoming_tasks') }}" class="active">
+        📅 Upcoming
+    </a>
+    <a href="{{ url_for('calendar_view') }}">🗓️ Calendar</a>
+    <a href="{{ url_for('weekly_planner') }}">📆 Weekly Planner</a>
+    <a href="{{ url_for('productivity_insights') }}">📊 Productivity Insights</a>
+
+    <div class="sidebar-bottom">
+        Plan smarter.<br>Achieve more.
+    </div>
+</div>
+
+<main class="main">
+
+    <header>
+        <div>
+            <p class="small">YOUR PERSONAL WORKSPACE</p>
+            <h1>Upcoming Deadlines 📅</h1>
+            <p>Stay ahead of your deadlines and plan your work.</p>
+        </div>
+
+        <div class="profile">P</div>
+    </header>
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <p>Total Tasks</p>
+            <h2>{{ total }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Pending Tasks</p>
+            <h2>{{ pending }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Completed Tasks</p>
+            <h2>{{ completed }}</h2>
+        </div>
+
+    </section>
+
+    <section class="task-section">
+
+        <div class="section-heading">
+            <div>
+                <h2>⚠️ Overdue Tasks</h2>
+                <p>These deadlines have already passed.</p>
+            </div>
+        </div>
+
+        <div class="task-list">
+            {% for task in overdue %}
+            <div class="task-card">
+                <div class="task-info">
+                    <h3>{{ task.title }}</h3>
+                    <p>{{ task.description }}</p>
+                    <span class="priority">{{ task.priority }} Priority</span>
+                    <span class="date">Overdue: {{ task.due_date }}</span>
+                </div>
+                <div class="actions">
+                    <a href="{{ url_for('edit_task', task_id=task.id) }}"
+                       class="complete">✏️ Edit</a>
+                    <a href="{{ url_for('complete_task', task_id=task.id) }}"
+                       class="complete">Mark Done</a>
+                </div>
+            </div>
+            {% else %}
+            <div class="empty">
+                <h2>🎉 No overdue tasks!</h2>
+            </div>
+            {% endfor %}
+        </div>
+
+    </section>
+
+    <section class="task-section">
+
+        <div class="section-heading">
+            <div>
+                <h2>🌸 Due Today</h2>
+                <p>Tasks you need to complete today.</p>
+            </div>
+        </div>
+
+        <div class="task-list">
+            {% for task in due_today %}
+            <div class="task-card">
+                <div class="task-info">
+                    <h3>{{ task.title }}</h3>
+                    <p>{{ task.description }}</p>
+                    <span class="priority">{{ task.priority }} Priority</span>
+                    <span class="date">Due Today</span>
+                </div>
+                <div class="actions">
+                    <a href="{{ url_for('edit_task', task_id=task.id) }}"
+                       class="complete">✏️ Edit</a>
+                    <a href="{{ url_for('complete_task', task_id=task.id) }}"
+                       class="complete">Mark Done</a>
+                </div>
+            </div>
+            {% else %}
+            <div class="empty">
+                <h2>✨ Nothing due today!</h2>
+            </div>
+            {% endfor %}
+        </div>
+
+    </section>
+
+    <section class="task-section">
+
+        <div class="section-heading">
+            <div>
+                <h2>📅 Upcoming Tasks</h2>
+                <p>Your future deadlines.</p>
+            </div>
+        </div>
+
+        <div class="task-list">
+            {% for task in upcoming %}
+            <div class="task-card">
+                <div class="task-info">
+                    <h3>{{ task.title }}</h3>
+                    <p>{{ task.description }}</p>
+                    <span class="priority">{{ task.priority }} Priority</span>
+                    <span class="date">Due: {{ task.due_date }}</span>
+                </div>
+                <div class="actions">
+                    <a href="{{ url_for('edit_task', task_id=task.id) }}"
+                       class="complete">✏️ Edit</a>
+                    <a href="{{ url_for('complete_task', task_id=task.id) }}"
+                       class="complete">Mark Done</a>
+                </div>
+            </div>
+            {% else %}
+            <div class="empty">
+                <h2>🌷 No upcoming deadlines!</h2>
+            </div>
+            {% endfor %}
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>

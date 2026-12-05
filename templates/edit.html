@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PLANOVA | Edit Task</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body data-theme="{{ selected_theme }}"
+      class="{% if dark_mode %}dark-mode{% endif %}">
+
+<div class="sidebar">
+    <h2>✦ PLANOVA</h2>
+    <p class="menu-title">MENU</p>
+
+    <a href="{{ url_for('home') }}">▦ Dashboard</a>
+    <a href="{{ url_for('my_tasks') }}">☑ My Tasks</a>
+    <a href="{{ url_for('completed_tasks') }}">✓ Completed</a>
+    <a href="{{ url_for('upcoming_tasks') }}">📅 Upcoming</a>
+    <a href="{{ url_for('calendar_view') }}">🗓️ Calendar</a>
+    <a href="{{ url_for('weekly_planner') }}">📆 Weekly Planner</a>
+
+    <div class="sidebar-bottom">
+        Plan smarter.<br>Achieve more.
+    </div>
+</div>
+
+<main class="main">
+
+    <header>
+        <div>
+            <p class="small">YOUR PERSONAL WORKSPACE</p>
+            <h1>Edit Task ✏️</h1>
+            <p>Make changes to your task below.</p>
+        </div>
+
+        <div class="profile">P</div>
+    </header>
+
+    <section class="task-section">
+
+        <div class="section-heading">
+            <div>
+                <h2>Update Your Task</h2>
+                <p>Change the details and save your updates.</p>
+            </div>
+        </div>
+
+        <form action="{{ url_for('edit_task', task_id=task.id) }}"
+              method="POST"
+              class="add-form">
+
+            <!-- TASK TITLE -->
+            <input type="text"
+                   name="title"
+                   value="{{ task.title }}"
+                   placeholder="Task title"
+                   required>
+
+            <!-- DESCRIPTION -->
+            <input type="text"
+                   name="description"
+                   value="{{ task.description or '' }}"
+                   placeholder="Description">
+
+            <!-- PRIORITY -->
+            <select name="priority" required>
+                <option value="Low"
+                    {% if task.priority == 'Low' %}selected{% endif %}>
+                    Low Priority
+                </option>
+
+                <option value="Medium"
+                    {% if task.priority == 'Medium' %}selected{% endif %}>
+                    Medium Priority
+                </option>
+
+                <option value="High"
+                    {% if task.priority == 'High' %}selected{% endif %}>
+                    High Priority
+                </option>
+            </select>
+
+            <!-- TASK CATEGORY -->
+            <label for="category">📁 Task Category</label>
+
+            <select name="category" id="category" required>
+
+                <option value="Study"
+                    {% if (task.category or 'Other') == 'Study' %}selected{% endif %}>
+                    Study
+                </option>
+
+                <option value="Projects"
+                    {% if (task.category or 'Other') == 'Projects' %}selected{% endif %}>
+                    Projects
+                </option>
+
+                <option value="Personal"
+                    {% if (task.category or 'Other') == 'Personal' %}selected{% endif %}>
+                    Personal
+                </option>
+
+                <option value="College"
+                    {% if (task.category or 'Other') == 'College' %}selected{% endif %}>
+                    College
+                </option>
+
+                <option value="Other"
+                    {% if not task.category or task.category == 'Other' %}selected{% endif %}>
+                    Other
+                </option>
+
+            </select>
+
+            <!-- DUE DATE -->
+            <input type="date"
+                   name="due_date"
+                   value="{{ task.due_date or '' }}">
+
+            <!-- BUTTONS -->
+            <button type="submit">Save Changes</button>
+
+            <a href="{{ url_for('my_tasks') }}">Cancel</a>
+
+        </form>
+
+    </section>
+
+</main>
+
+</body>
+</html>

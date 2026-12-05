@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PLANOVA | My Profile</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .profile-page {
+            max-width: 1100px;
+            margin: 25px auto;
+        }
+
+        .profile-banner {
+            background: linear-gradient(120deg, #f9dce7, #fff0f5);
+            border: 1px solid #f2d1df;
+            border-radius: 24px;
+            padding: 30px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .profile-avatar {
+            width: 95px;
+            height: 95px;
+            border-radius: 50%;
+            background: white;
+            color: #bd7897;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            font-weight: bold;
+            border: 4px solid #f3cbdc;
+            flex-shrink: 0;
+        }
+
+        .profile-banner h2 {
+            color: #604453;
+            margin-bottom: 8px;
+        }
+
+        .profile-banner p {
+            color: #987889;
+            font-size: 14px;
+        }
+
+        .profile-card {
+            background: white;
+            border: 1px solid #f1dce5;
+            border-radius: 22px;
+            padding: 28px;
+            margin-bottom: 22px;
+            box-shadow: 0 6px 20px rgba(190, 115, 147, 0.07);
+        }
+
+        .profile-card h3 {
+            color: #704b5b;
+            margin-bottom: 22px;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .profile-field label {
+            display: block;
+            color: #a65f7e;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .profile-field input,
+        .profile-field textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #efd8e2;
+            border-radius: 12px;
+            background: #fffafd;
+            font-family: inherit;
+            color: #604453;
+            box-sizing: border-box;
+        }
+
+        .profile-field textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .profile-field.full {
+            grid-column: 1 / -1;
+        }
+
+        .profile-save {
+            margin-top: 22px;
+            padding: 13px 25px;
+            background: #c77f9e;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .profile-save:hover {
+            background: #ad6787;
+        }
+
+        .profile-note {
+            color: #a88b99;
+            font-size: 12px;
+            margin-top: 12px;
+        }
+
+        @media(max-width: 650px) {
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-field.full {
+                grid-column: auto;
+            }
+
+            .profile-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body data-theme="{{ selected_theme }}"
+      class="{% if dark_mode %}dark-mode{% endif %}">
+<div class="sidebar">
+
+    <h2>🎀 PLANOVA</h2>
+    <p class="menu-title">YOUR WORKSPACE ♡</p>
+
+    <a href="{{ url_for('home') }}">🏠 Dashboard</a>
+    <a href="{{ url_for('my_tasks') }}">📝 My Tasks</a>
+    <a href="{{ url_for('completed_tasks') }}">🌷 Completed</a>
+
+    <p class="menu-title sidebar-section-title">PLANNING ✨</p>
+
+    <a href="{{ url_for('upcoming_tasks') }}">📅 Upcoming</a>
+    <a href="{{ url_for('calendar_view') }}">🗓️ Calendar</a>
+    <a href="{{ url_for('weekly_planner') }}">📆 Weekly Planner</a>
+    <a href="{{ url_for('daily_focus') }}">🎯 Daily Focus</a>
+    <a href="{{ url_for('productivity_insights') }}">📊 Productivity Insights</a>
+
+    <p class="menu-title sidebar-section-title">ACCOUNT ♡</p>
+    <a href="{{ url_for('profile') }}" class="active">👤 My Profile</a>
+
+    <div class="sidebar-bottom">
+        <p>♡ A little progress each day</p>
+        <p>adds up to big dreams.</p>
+        <p>Made with love 🎀</p>
+    </div>
+
+</div>
+
+
+<main class="main">
+
+    <header class="dashboard-header">
+        <div>
+            <p class="small">YOUR PERSONAL SPACE ♡</p>
+            <h1>My Profile 🌸</h1>
+            <p>Get to know your little productivity corner.</p>
+        </div>
+
+        <div class="profile">P ♡</div>
+    </header>
+
+
+    <div class="profile-page">
+
+        <!-- PROFILE BANNER -->
+        <section class="profile-banner">
+
+            <div class="profile-avatar">
+                {{ (user['name'] or 'P')[0]|upper }}
+            </div>
+
+            <div>
+                <h2>{{ user['name'] or 'Your Name' }} 🎀</h2>
+                <p>{{ user['bio'] or 'Creating my own little success story.' }}</p>
+                <p>✧ PLANOVA Member</p>
+            </div>
+
+        </section>
+
+
+        <!-- PERSONAL INFORMATION -->
+        <section class="profile-card">
+
+            <h3>♡ Personal Information</h3>
+
+            <form action="{{ url_for('update_profile') }}" method="POST">
+
+                <div class="profile-grid">
+
+                    <div class="profile-field">
+                        <label>FULL NAME</label>
+                        <input type="text"
+                               name="name"
+                               value="{{ user['name'] or '' }}"
+                               placeholder="Enter your name"
+                               required>
+                    </div>
+
+                    <div class="profile-field">
+                        <label>EMAIL ADDRESS</label>
+                        <input type="email"
+                               name="email"
+                               value="{{ user['email'] or '' }}"
+                               placeholder="Enter your email">
+                    </div>
+
+                    <div class="profile-field">
+                        <label>COLLEGE</label>
+                        <input type="text"
+                               name="college"
+                               value="{{ user['college'] or '' }}"
+                               placeholder="Your college">
+                    </div>
+
+                    <div class="profile-field">
+                        <label>COURSE</label>
+                        <input type="text"
+                               name="course"
+                               value="{{ user['course'] or '' }}"
+                               placeholder="Your course">
+                    </div>
+
+                    <div class="profile-field">
+                        <label>ACADEMIC YEAR</label>
+                        <input type="text"
+                               name="year"
+                               value="{{ user['year'] or '' }}"
+                               placeholder="Example: 2nd Year">
+                    </div>
+
+                    <div class="profile-field full">
+                        <label>ABOUT ME</label>
+                        <textarea name="bio"
+                                  placeholder="Write something about yourself...">{{ user['bio'] or '' }}</textarea>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="profile-save">
+                    Save Changes ♡
+                </button>
+
+                <p class="profile-note">
+                    Your information is stored in your PLANOVA database.
+                </p>
+
+            </form>
+
+        </section>
+
+    </div>
+
+</main>
+
+</body>
+</html>

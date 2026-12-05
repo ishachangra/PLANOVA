@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PLANOVA | Weekly Planner</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        /* Main weekly planner */
+        .main-content {
+            margin-left: 230px;
+            width: calc(100% - 230px);
+            min-width: 0;
+            padding: 35px;
+            min-height: 100vh;
+        }
+
+        .main-content h1 {
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .planner-subtitle {
+            color: #91899f;
+        }
+
+        /* Week navigation */
+        .week-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+
+        .week-navigation h2 {
+            font-size: 20px;
+            text-align: center;
+        }
+
+        .week-navigation a {
+            text-decoration: none;
+            color: #7655c7;
+            background: #eee8ff;
+            padding: 11px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .week-navigation a:hover {
+            background: #e2d8ff;
+        }
+
+        /* Horizontal scrolling wrapper */
+        .week-scroll {
+            width: 100%;
+            overflow-x: auto;
+            padding-bottom: 15px;
+        }
+
+        /* Seven-day grid */
+        .week-container {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 15px;
+            width: 100%;
+            min-width: 0;
+        }
+
+        /* Individual day card */
+        .day-card {
+            background: white;
+            padding: 16px;
+            border-radius: 14px;
+            min-height: 220px;
+            min-width: 0;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+            overflow-wrap: anywhere;
+        }
+
+        .day-card h3 {
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+
+        .day-date {
+            color: #888;
+            font-size: 12px;
+            margin-bottom: 18px;
+        }
+
+        /* Task inside day card */
+        .weekly-task {
+            background: #f3f0ff;
+            padding: 11px;
+            border-radius: 9px;
+            margin-bottom: 10px;
+            font-size: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        .weekly-task strong {
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .weekly-task.completed {
+            opacity: 0.6;
+        }
+
+        .weekly-task.completed strong {
+            text-decoration: line-through;
+        }
+
+        .priority {
+            font-size: 11px;
+            color: #7655c7;
+            margin: 6px 0;
+        }
+
+        .weekly-task a {
+            display: inline-block;
+            margin-top: 9px;
+            color: #7655c7;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .today-card {
+            border: 2px solid #8b6be8;
+        }
+
+        .empty-day {
+            color: #aaa;
+            font-size: 12px;
+        }
+
+        /* Tablet */
+        @media (max-width: 1100px) {
+            .week-container {
+                grid-template-columns: repeat(7, 150px);
+                width: max-content;
+                min-width: 1050px;
+            }
+
+            .week-scroll {
+                overflow-x: auto;
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 750px) {
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+                padding: 20px;
+            }
+
+            .week-navigation {
+                justify-content: center;
+            }
+
+            .week-navigation h2 {
+                width: 100%;
+                order: -1;
+            }
+
+            .week-container {
+                grid-template-columns: repeat(7, 150px);
+                min-width: 1050px;
+            }
+        }
+    </style>
+</head>
+
+<body data-theme="{{ selected_theme }}"
+      class="{% if dark_mode %}dark-mode{% endif %}">
+
+<div class="sidebar">
+    <h2>✦ PLANOVA</h2>
+    <p>Plan smarter. Achieve more.</p>
+
+    <a href="{{ url_for('home') }}">▦ Dashboard</a>
+    <a href="{{ url_for('my_tasks') }}">☑ My Tasks</a>
+    <a href="{{ url_for('completed_tasks') }}">✓ Completed</a>
+    <a href="{{ url_for('upcoming_tasks') }}">📅 Upcoming</a>
+    <a href="{{ url_for('calendar_view') }}">🗓️ Calendar</a>
+    <a href="{{ url_for('weekly_planner') }}" class="active">
+        📆 Weekly Planner
+    </a>
+    <a href="{{ url_for('productivity_insights') }}">📊 Productivity Insights</a>
+</div>
+
+<div class="main-content">
+
+    <h1>Weekly Planner 📆</h1>
+    <p class="planner-subtitle">
+        Organise your week, one task at a time.
+    </p>
+
+    <div class="week-navigation">
+
+        <a href="{{ url_for('weekly_planner', week=previous_week) }}">
+            ← Previous Week
+        </a>
+
+        <h2>
+            {{ week_start.strftime('%d %b') }} -
+            {{ week_end.strftime('%d %b %Y') }}
+        </h2>
+
+        <a href="{{ url_for('weekly_planner', week=next_week) }}">
+            Next Week →
+        </a>
+
+    </div>
+
+    <div class="week-scroll">
+
+        <div class="week-container">
+
+            {% for day in week_days %}
+
+            <div class="day-card {% if day.is_today %}today-card{% endif %}">
+
+                <h3>{{ day.name }}</h3>
+
+                <div class="day-date">
+                    {{ day.date.strftime('%d %b %Y') }}
+                </div>
+
+                {% if day.tasks %}
+
+                    {% for task in day.tasks %}
+
+                    <div class="weekly-task {% if task['completed'] %}completed{% endif %}">
+
+                        <strong>{{ task['title'] }}</strong>
+
+                        <div class="priority">
+                            {{ task['priority'] }} Priority
+                        </div>
+
+                        <div>
+                            {% if task['completed'] %}
+                                ✓ Completed
+                            {% else %}
+                                • Pending
+                            {% endif %}
+                        </div>
+
+                        <a href="{{ url_for('edit_task', task_id=task['id']) }}">
+                            Edit
+                        </a>
+
+                    </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <p class="empty-day">No tasks planned</p>
+
+                {% endif %}
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

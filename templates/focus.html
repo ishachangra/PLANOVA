@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PLANOVA | Daily Focus</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .focus-intro {
+            margin-bottom: 25px;
+        }
+
+        .focus-intro p {
+            color: #91899f;
+            margin-top: 8px;
+        }
+
+        .focus-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .focus-card,
+        .focus-panel {
+            background: white;
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+        }
+
+        .focus-card h3 {
+            color: #91899f;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .focus-card strong {
+            font-size: 28px;
+            color: #7655c7;
+        }
+
+        .focus-panel {
+            margin-bottom: 22px;
+        }
+
+        .focus-panel h2 {
+            margin-bottom: 12px;
+        }
+
+        .focus-message {
+            color: #7655c7;
+            background: #f5f0ff;
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 22px;
+        }
+
+        .focus-progress {
+            height: 12px;
+            background: #eee9f5;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 12px;
+        }
+
+        .focus-progress-fill {
+            height: 100%;
+            background: #9b7be5;
+            border-radius: 20px;
+        }
+
+        .focus-task {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 17px 0;
+            border-bottom: 1px solid #f0edf4;
+        }
+
+        .focus-task:last-child {
+            border-bottom: none;
+        }
+
+        .focus-task h3 {
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
+        .focus-task p {
+            color: #91899f;
+            font-size: 13px;
+        }
+
+        .focus-task a {
+            text-decoration: none;
+            color: #7655c7;
+            font-weight: 600;
+        }
+
+        .focus-empty {
+            color: #91899f;
+            padding: 18px 0;
+        }
+
+        @media (max-width: 650px) {
+            .focus-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body data-theme="{{ selected_theme }}"
+      class="{% if dark_mode %}dark-mode{% endif %}">
+
+<div class="sidebar">
+    <h2>✦ PLANOVA</h2>
+
+    <a href="{{ url_for('home') }}">🏠 Dashboard</a>
+    <a href="{{ url_for('my_tasks') }}">📝 My Tasks</a>
+    <a href="{{ url_for('completed_tasks') }}">✅ Completed Tasks</a>
+    <a href="{{ url_for('upcoming_tasks') }}">⏳ Upcoming Deadlines</a>
+    <a href="{{ url_for('calendar_view') }}">📅 Calendar</a>
+    <a href="{{ url_for('weekly_planner') }}">📆 Weekly Planner</a>
+    <a href="{{ url_for('daily_focus') }}">🎯 Daily Focus</a>
+    <a href="{{ url_for('productivity_insights') }}">📊 Productivity Insights</a>
+</div>
+
+<main class="main">
+
+    <div class="focus-intro">
+        <h1>Daily Focus 🎯</h1>
+        <p>{{ today.strftime("%A, %d %B %Y") }}</p>
+        <p>Focus on today. Make every task count.</p>
+    </div>
+
+    <div class="focus-message">
+        {{ message }}
+    </div>
+
+    <div class="focus-stats">
+
+        <div class="focus-card">
+            <h3>Total Tasks</h3>
+            <strong>{{ total }}</strong>
+        </div>
+
+        <div class="focus-card">
+            <h3>Completed</h3>
+            <strong>{{ completed }}</strong>
+        </div>
+
+        <div class="focus-card">
+            <h3>Remaining</h3>
+            <strong>{{ pending }}</strong>
+        </div>
+
+    </div>
+
+    <section class="focus-panel">
+        <h2>Today's Progress 🌷</h2>
+
+        <strong>{{ progress_percentage }}% completed</strong>
+
+        <div class="focus-progress">
+            <div class="focus-progress-fill"
+                 style="width: {{ progress_percentage }}%;">
+            </div>
+        </div>
+    </section>
+
+    <section class="focus-panel">
+        <h2>Today's Tasks 📋</h2>
+
+        {% if tasks %}
+
+            {% for task in tasks %}
+            <div class="focus-task">
+
+                <div>
+                    <h3>{{ task.title }}</h3>
+
+                    <p>
+                        {{ task.category }} |
+                        {{ task.priority }} Priority
+                    </p>
+                </div>
+
+                <div>
+                    {% if task.completed %}
+                        <span>✅ Done</span>
+                    {% else %}
+                        <a href="{{ url_for('complete_task', task_id=task.id) }}">
+                            Mark Done
+                        </a>
+                    {% endif %}
+                </div>
+
+            </div>
+            {% endfor %}
+
+        {% else %}
+
+            <p class="focus-empty">
+                No tasks scheduled for today. Add a task from your dashboard!
+            </p>
+
+            <a href="{{ url_for('home') }}">Go to Dashboard →</a>
+
+        {% endif %}
+
+    </section>
+
+</main>
+
+</body>
+</html>

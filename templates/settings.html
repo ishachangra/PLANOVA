@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PLANOVA | Appearance Settings</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .settings-page {
+            padding: 35px;
+            max-width: 1100px;
+        }
+
+        .settings-heading {
+            margin-bottom: 25px;
+        }
+
+        .settings-heading h1 {
+            font-family: 'Playfair Display', serif;
+            color: #9d5275;
+            font-size: 32px;
+        }
+
+        .settings-card {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(200, 120, 160, 0.08);
+        }
+
+        .settings-card h2 {
+            color: #a65d7e;
+            margin-bottom: 10px;
+        }
+
+        .theme-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 18px;
+            margin-top: 20px;
+        }
+
+        .theme-option {
+            border: 2px solid #f3d5e2;
+            border-radius: 16px;
+            padding: 20px;
+            cursor: pointer;
+            text-align: center;
+            transition: 0.2s;
+        }
+
+        .theme-option:hover {
+            transform: translateY(-4px);
+            border-color: #d98aad;
+        }
+
+        .theme-option input {
+            margin-top: 12px;
+        }
+
+        .theme-preview {
+            height: 65px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+
+        .pink-preview { background: #f6c5d8; }
+        .purple-preview { background: #d9c9f2; }
+        .blue-preview { background: #c9e2f7; }
+        .green-preview { background: #cce8d5; }
+
+        .dark-mode-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-top: 18px;
+        }
+
+        .settings-save {
+            background: #d98aad;
+            color: white;
+            border: none;
+            padding: 13px 28px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .settings-save:hover {
+            background: #c8759a;
+        }
+
+        .settings-message {
+            color: #9d5275;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body data-theme="{{ selected_theme }}"
+      class="{% if dark_mode %}dark-mode{% endif %}">
+
+<div class="sidebar">
+
+    <h2>✦ PLANOVA</h2>
+
+    <p class="menu-title">MENU ♡</p>
+
+    <a href="{{ url_for('home') }}">🏠 Dashboard</a>
+    <a href="{{ url_for('my_tasks') }}">📝 My Tasks</a>
+    <a href="{{ url_for('upcoming_tasks') }}">⏰ Upcoming</a>
+    <a href="{{ url_for('calendar_view') }}">📅 Calendar</a>
+    <a href="{{ url_for('weekly_planner') }}">🌷 Weekly Planner</a>
+    <a href="{{ url_for('productivity_insights') }}">📊 Insights</a>
+    <a href="{{ url_for('daily_focus') }}">🎯 Daily Focus</a>
+
+    <p class="menu-title">ACCOUNT ♡</p>
+
+    <a href="{{ url_for('profile') }}">👤 My Profile</a>
+    <a href="{{ url_for('settings') }}" class="active">⚙️ Settings</a>
+
+</div>
+
+<div class="main-content settings-page">
+
+    <div class="settings-heading">
+        <h1>Appearance Settings ⚙️</h1>
+        <p>Make PLANOVA feel like your own little space. ♡</p>
+    </div>
+
+    <form action="{{ url_for('update_settings') }}" method="POST">
+
+        <div class="settings-card">
+
+            <h2>🎀 Choose Your Theme</h2>
+            <p>Select the colour palette you love.</p>
+
+            <div class="theme-options">
+
+                <label class="theme-option">
+                    <div class="theme-preview pink-preview"></div>
+                    <strong>Pink Coquette</strong>
+                    <br>
+                    <input type="radio" name="theme" value="pink"
+                    {% if preferences and preferences['theme'] == 'pink' %}checked{% endif %}>
+                </label>
+
+                <label class="theme-option">
+                    <div class="theme-preview purple-preview"></div>
+                    <strong>Lavender Dream</strong>
+                    <br>
+                    <input type="radio" name="theme" value="purple"
+                    {% if preferences and preferences['theme'] == 'purple' %}checked{% endif %}>
+                </label>
+
+                <label class="theme-option">
+                    <div class="theme-preview blue-preview"></div>
+                    <strong>Sky Blue</strong>
+                    <br>
+                    <input type="radio" name="theme" value="blue"
+                    {% if preferences and preferences['theme'] == 'blue' %}checked{% endif %}>
+                </label>
+
+                <label class="theme-option">
+                    <div class="theme-preview green-preview"></div>
+                    <strong>Sage Garden</strong>
+                    <br>
+                    <input type="radio" name="theme" value="green"
+                    {% if preferences and preferences['theme'] == 'green' %}checked{% endif %}>
+                </label>
+
+            </div>
+
+        </div>
+
+        <div class="settings-card">
+
+            <h2>🌙 Dark Mode</h2>
+
+            <div class="dark-mode-row">
+                <div>
+                    <strong>Enable Dark Mode</strong>
+                    <p>Give your eyes a softer experience.</p>
+                </div>
+
+                <input type="checkbox"
+                       name="dark_mode"
+                       {% if preferences and preferences['dark_mode'] == 1 %}checked{% endif %}>
+            </div>
+
+        </div>
+
+        <button class="settings-save" type="submit">
+            Save Preferences ♡
+        </button>
+
+        <p class="settings-message">
+            Your preferences will be saved automatically when you click Save. 💗
+        </p>
+
+    </form>
+
+</div>
+
+</body>
+</html>

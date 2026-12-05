@@ -1,0 +1,481 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PLANOVA | Pink Coquette Planner</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body data-theme="{{ selected_theme }}"
+      class="{% if dark_mode %}dark-mode{% endif %}">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+    <h2>🎀 PLANOVA</h2>
+    <p class="menu-title">YOUR WORKSPACE ♡</p>
+
+    <a href="{{ url_for('home') }}"
+       class="{% if not page or page == 'dashboard' %}active{% endif %}">
+       🏠 Dashboard
+    </a>
+
+    <a href="{{ url_for('my_tasks') }}"
+       class="{% if page == 'my-tasks' %}active{% endif %}">
+       📝 My Tasks
+    </a>
+
+    <a href="{{ url_for('completed_tasks') }}"
+       class="{% if page == 'completed' %}active{% endif %}">
+       🌷 Completed
+    </a>
+
+    <p class="menu-title sidebar-section-title">PLANNING ✨</p>
+
+    <a href="{{ url_for('upcoming_tasks') }}">📅 Upcoming</a>
+    <a href="{{ url_for('calendar_view') }}">🗓️ Calendar</a>
+    <a href="{{ url_for('weekly_planner') }}">📆 Weekly Planner</a>
+    <a href="{{ url_for('daily_focus') }}">🎯 Daily Focus</a>
+    <a href="{{ url_for('productivity_insights') }}">📊 Productivity Insights</a>
+
+    <!-- ACCOUNT SECTION -->
+    <p class="menu-title sidebar-section-title">ACCOUNT ♡</p>
+
+    <a href="{{ url_for('profile') }}"
+       class="{% if page == 'profile' %}active{% endif %}">
+       👤 My Profile
+    </a>
+
+    <!-- NEW SETTINGS LINK -->
+    <a href="{{ url_for('settings') }}"
+       class="{% if page == 'settings' %}active{% endif %}">
+       ⚙️ Settings
+    </a>
+
+    <div class="sidebar-bottom">
+        <p>♡ A little progress each day</p>
+        <p>adds up to big dreams.</p>
+        <p>Made with love 🎀</p>
+    </div>
+
+</div>
+
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+    <!-- HEADER -->
+    <header class="dashboard-header">
+
+        <div>
+            <p class="small">YOUR PERSONAL WORKSPACE ♡</p>
+
+            {% if page == 'my-tasks' %}
+                <h1>My Tasks 🌷</h1>
+                <p>Let's make your dreams happen, one task at a time.</p>
+
+            {% elif page == 'completed' %}
+                <h1>Look at you go! 🎉</h1>
+                <p>Every little achievement deserves to be celebrated.</p>
+
+            {% else %}
+                <h1>Hello, lovely! 🎀</h1>
+                <p>Welcome back to your little productivity corner.</p>
+            {% endif %}
+        </div>
+
+        <!-- DYNAMIC PROFILE ICON -->
+        <a href="{{ url_for('profile') }}"
+           class="profile"
+           title="My Profile"
+           style="text-decoration: none; cursor: pointer;">
+            {{ profile_initial }} ♡
+        </a>
+
+    </header>
+
+
+    {% if not page or page == 'dashboard' %}
+
+    <!-- WELCOME BANNER -->
+    <section class="welcome-banner">
+
+        <div class="welcome-text">
+            <p class="banner-label">A FRESH DAY, A FRESH START ✨</p>
+            <h2>Dream it. Plan it.<br>Make it happen. ♡</h2>
+            <p>Your goals are waiting for you. Let's make today count!</p>
+        </div>
+
+        <div class="banner-decoration">
+            🎀
+            <span>✿</span>
+            <span>♡</span>
+        </div>
+
+    </section>
+
+
+    <!-- MOTIVATIONAL QUOTE -->
+    <section style="
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        width: 100%;
+        min-height: 120px;
+        box-sizing: border-box;
+        background: #fff0f5;
+        border: 2px solid #f3cbdc;
+        border-radius: 22px;
+        padding: 25px;
+        margin: 22px 0;
+        position: relative;
+        visibility: visible;
+        opacity: 1;
+        z-index: 2;
+        box-shadow: 0 8px 20px rgba(190, 115, 147, 0.12);
+    ">
+
+        <div style="font-size: 38px;">🌸</div>
+
+        <div>
+            <p style="
+                color: #c77f9e;
+                font-size: 11px;
+                font-weight: bold;
+                letter-spacing: 2px;
+                margin: 0 0 9px 0;
+            ">
+                A LITTLE REMINDER ♡
+            </p>
+
+            <h3 style="
+                color: #604453;
+                font-size: 19px;
+                margin: 0 0 8px 0;
+            ">
+                "Little steps every day lead to big dreams."
+            </h3>
+
+            <p style="
+                color: #987889;
+                font-size: 13px;
+                margin: 0;
+            ">
+                You don't have to do everything at once. Just begin. ♡
+            </p>
+        </div>
+
+    </section>
+
+    {% endif %}
+
+
+    <!-- STATISTICS -->
+    <section class="stats">
+
+        <div class="stat-card">
+            <div class="stat-icon">📋</div>
+            <p>Total Tasks</p>
+            <h2>{{ total }}</h2>
+            <span class="stat-note">Your little to-do list ♡</span>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🌷</div>
+            <p>Pending Tasks</p>
+            <h2>{{ pending }}</h2>
+            <span class="stat-note">One step at a time!</span>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🎉</div>
+            <p>Completed Tasks</p>
+            <h2>{{ completed }}</h2>
+            <span class="stat-note">Look what you've achieved!</span>
+        </div>
+
+    </section>
+
+
+    <!-- PRODUCTIVITY PROGRESS -->
+    <section class="progress-section">
+
+        <div class="progress-heading">
+            <div>
+                <h2>My Productivity 🌸</h2>
+                <p>Every completed task is a little victory.</p>
+            </div>
+
+            <h2 class="progress-percent">
+                {{ progress_percentage }}%
+            </h2>
+        </div>
+
+        <div class="progress-track">
+            <div class="progress-fill"
+                 style="width: {{ progress_percentage }}%;">
+            </div>
+        </div>
+
+        <p class="progress-message">
+            You've completed {{ completed }} out of {{ total }} tasks. Keep blooming! 🌷
+        </p>
+
+    </section>
+
+
+    {% if not page or page == 'dashboard' or page == 'my-tasks' %}
+
+    <!-- TASK SECTION -->
+    <section class="task-section" id="tasks">
+
+        <div class="section-heading">
+            <div>
+                <h2>
+                    {% if page == 'my-tasks' %}
+                        My To-Do List ♡
+                    {% else %}
+                        My Little To-Do List 🎀
+                    {% endif %}
+                </h2>
+
+                <p>Organise your day and make every moment count.</p>
+            </div>
+        </div>
+
+
+        {% if not page or page == 'dashboard' %}
+
+        <!-- ADD TASK FORM -->
+        <form action="{{ url_for('add_task') }}"
+              method="POST"
+              class="add-form">
+
+            <input type="text"
+                   name="title"
+                   placeholder="♡ What do you need to do?"
+                   required>
+
+            <input type="text"
+                   name="description"
+                   placeholder="Add a little description...">
+
+            <select name="priority">
+                <option value="Low">Low Priority</option>
+                <option value="Medium" selected>Medium Priority</option>
+                <option value="High">High Priority</option>
+            </select>
+
+            <label for="category">Category</label>
+
+            <select name="category" id="category" required>
+                <option value="Study">Study</option>
+                <option value="Projects">Projects</option>
+                <option value="Personal">Personal</option>
+                <option value="College">College</option>
+                <option value="Other" selected>Other</option>
+            </select>
+
+            <input type="date" name="due_date">
+
+            <button type="submit">＋ Add My Task 🎀</button>
+
+        </form>
+
+        {% endif %}
+
+
+        <!-- SEARCH AND FILTER -->
+        <form action="{{ url_for('search_tasks') }}"
+              method="GET"
+              class="add-form">
+
+            <input type="text"
+                   name="q"
+                   placeholder="🔍 Find a task..."
+                   value="{{ search_query|default('') }}">
+
+            <select name="priority">
+                <option value="">All Priorities</option>
+
+                <option value="High"
+                    {% if selected_priority|default('') == 'High' %}selected{% endif %}>
+                    High Priority
+                </option>
+
+                <option value="Medium"
+                    {% if selected_priority|default('') == 'Medium' %}selected{% endif %}>
+                    Medium Priority
+                </option>
+
+                <option value="Low"
+                    {% if selected_priority|default('') == 'Low' %}selected{% endif %}>
+                    Low Priority
+                </option>
+            </select>
+
+            <select name="category">
+                <option value="">All Categories</option>
+
+                <option value="Study"
+                    {% if selected_category|default('') == 'Study' %}selected{% endif %}>
+                    Study
+                </option>
+
+                <option value="Projects"
+                    {% if selected_category|default('') == 'Projects' %}selected{% endif %}>
+                    Projects
+                </option>
+
+                <option value="Personal"
+                    {% if selected_category|default('') == 'Personal' %}selected{% endif %}>
+                    Personal
+                </option>
+
+                <option value="College"
+                    {% if selected_category|default('') == 'College' %}selected{% endif %}>
+                    College
+                </option>
+
+                <option value="Other"
+                    {% if selected_category|default('') == 'Other' %}selected{% endif %}>
+                    Other
+                </option>
+            </select>
+
+            <button type="submit">♡ Apply Filters</button>
+
+            <a href="{{ url_for('my_tasks') }}" class="clear-filter">
+                Clear
+            </a>
+
+        </form>
+
+
+        <!-- TASK LIST -->
+        <div class="task-list">
+
+            {% for task in tasks %}
+
+            <div class="task-card">
+
+                <div class="task-info">
+                    <h3>{{ task.title }}</h3>
+                    <p>{{ task.description }}</p>
+
+                    <span class="priority">
+                        ♡ {{ task.priority }} Priority
+                    </span>
+
+                    <span class="date">
+                        📁 {{ task.category or 'Other' }}
+                    </span>
+
+                    {% if task.due_date %}
+                    <span class="date">
+                        📅 Due: {{ task.due_date }}
+                    </span>
+                    {% endif %}
+                </div>
+
+                <div class="actions">
+
+                    <a href="{{ url_for('edit_task', task_id=task.id) }}"
+                       class="complete">
+                       ✏️ Edit
+                    </a>
+
+                    {% if task.completed %}
+                    <a href="{{ url_for('complete_task', task_id=task.id) }}"
+                       class="complete">✓ Completed</a>
+                    {% else %}
+                    <a href="{{ url_for('complete_task', task_id=task.id) }}"
+                       class="complete">♡ Mark Done</a>
+                    {% endif %}
+
+                    <form action="{{ url_for('delete_task', task_id=task.id) }}"
+                          method="GET">
+                        <button type="submit" class="delete">
+                            🗑 Delete
+                        </button>
+                    </form>
+
+                </div>
+
+            </div>
+
+            {% else %}
+
+            <div class="empty">
+                <h2>🌸 No tasks found!</h2>
+                <p>Your little to-do list is waiting for something lovely.</p>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    {% elif page == 'completed' %}
+
+    <!-- COMPLETED TASKS -->
+    <section class="task-section">
+
+        <div class="section-heading">
+            <div>
+                <h2>Your Little Achievements 🎀</h2>
+                <p>Look at everything you've accomplished!</p>
+            </div>
+        </div>
+
+        <div class="task-list">
+
+            {% for task in tasks %}
+
+            <div class="task-card">
+
+                <div class="task-info">
+                    <h3>{{ task.title }}</h3>
+                    <p>{{ task.description }}</p>
+
+                    <span class="priority">
+                        ♡ {{ task.priority }} Priority
+                    </span>
+
+                    <span class="date">
+                        📁 {{ task.category or 'Other' }}
+                    </span>
+                </div>
+
+                <div class="actions">
+                    <a href="{{ url_for('complete_task', task_id=task.id) }}"
+                       class="complete">↩ Undo</a>
+                </div>
+
+            </div>
+
+            {% else %}
+
+            <div class="empty">
+                <h2>🌷 Nothing completed yet!</h2>
+                <p>Complete your first task and celebrate your progress.</p>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+</main>
+
+</body>
+</html>
