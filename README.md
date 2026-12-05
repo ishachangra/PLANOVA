@@ -1,7 +1,10 @@
-
 # 🎀 PLANOVA – Student Productivity Planner
 
 PLANOVA is a cute and user-friendly student productivity planner designed to help students organize their daily tasks, manage deadlines, and improve productivity.
+
+## 🌸 Project Preview
+
+![PLANOVA Dashboard](screenshots/dashboard.png)
 
 ## ✨ Features
 
@@ -35,23 +38,31 @@ PLANOVA is a cute and user-friendly student productivity planner designed to hel
 2. Open the project folder in VS Code.
 3. Create a virtual environment:
 
+   ```bash
    python -m venv venv
+   ```
 
 4. Activate it on Windows:
 
+   ```bash
    venv\Scripts\activate
+   ```
 
 5. Install the required packages:
 
+   ```bash
    pip install -r requirements.txt
+   ```
 
 6. Run the application:
 
+   ```bash
    python app.py
+   ```
 
 7. Open your browser and visit:
 
-   http://127.0.0.1:5000
+   `http://127.0.0.1:5000`
 
 ## 👩‍💻 Developer
 
