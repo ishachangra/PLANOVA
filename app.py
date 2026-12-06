@@ -132,7 +132,9 @@ def create_database():
 
     conn.commit()
     conn.close()
-
+    
+# INITIALIZE DATABASE WHEN THE APP STARTS
+create_database()
 
 # DASHBOARD
 @app.route("/")
